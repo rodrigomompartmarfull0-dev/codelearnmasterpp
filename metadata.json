@@ -1,0 +1,6 @@
+{
+  "name": "CodeLearnMaster",
+  "description": "Interactive coding academy and sandbox for Python, Linux, HTML, and SQL with step-by-step tutorials, practical projects, cloud progress sync via Google Sign-In, and multilingual support (ES, EN, RU, FR).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

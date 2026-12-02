@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile, preferences, XP, and completed lesson IDs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the dashboard and profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address (private to owner)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["es", "en", "ru", "fr"],
+          "description": "Selected UI and curriculum language code."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether dark mode theme is enabled."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total experience points earned across completed lessons."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "List of completed lesson identifiers."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "darkMode",
+        "xp",
+        "completedLessonIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProject": {
+      "title": "UserProject",
+      "description": "Practical coding project or sandbox file saved under the user's workspace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the project owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "User-facing project title."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["PYTHON", "LINUX", "HTML", "SQL"],
+          "description": "Coding track / runtime language."
+        },
+        "code": {
+          "type": "string",
+          "description": "Source code or commands saved in the project."
+        },
+        "templateId": {
+          "type": "string",
+          "description": "Optional guided project template identifier."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal study notes for the project."
+        },
+        "lastOutput": {
+          "type": "string",
+          "description": "Last captured execution output summary."
+        },
+        "completedSteps": {
+          "type": "array",
+          "description": "Indices of completed tutorial steps for guided projects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of project creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest project save (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "language",
+        "code",
+        "notes",
+        "lastOutput",
+        "completedSteps",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and learning progress."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/UserProject" },
+      "description": "Owner-isolated practical coding projects and saved sandboxes."
+    }
+  }
+}
